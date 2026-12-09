@@ -102,22 +102,6 @@
 
     .site-title:hover { filter: brightness(1.12); }
 
-    .site-title.is-flying {
-      animation: title-fly .35s ease-out both;
-      pointer-events: none;
-    }
-
-    .site-title.is-gone {
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    @keyframes title-fly {
-      0% { transform: translate3d(0, 0, 0); opacity: 1; }
-      100% { transform: translate3d(0, 0, 0); opacity: 0; }
-    }
-
     .disc-collectible {
       position: absolute;
       z-index: 20;
@@ -283,30 +267,15 @@
       }
 
       function launchDisc() {
-        // Once the title has flown away, clicking its original spot brings it back.
-        if (title.classList.contains("is-gone")) {
-          title.classList.remove("is-flying", "is-gone");
-          return;
-        }
-        if (title.classList.contains("is-flying")) return;
+        // The title itself never moves, fades, or disappears.
+        // Clicking it only reveals the disc in the same position.
+        if (getDiscs().includes("disc1")) return;
+        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
 
-        title.classList.remove("is-gone");
-        void title.offsetWidth;
-        title.classList.add("is-flying");
-
-        // A new launch starts a fresh disc animation, unless this disc is already collected.
-        if (!getDiscs().includes("disc1")) {
-          disc.classList.remove("is-collected", "is-flying");
-          void disc.offsetWidth;
-          disc.classList.add("is-flying");
-        }
+        disc.classList.remove("is-collected", "is-flying");
+        void disc.offsetWidth;
+        disc.classList.add("is-flying");
       }
-
-      title.addEventListener("animationend", event => {
-        if (event.animationName === "title-fly") {
-          title.classList.add("is-gone");
-        }
-      });
 
       function collectDisc() {
         if (!disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
