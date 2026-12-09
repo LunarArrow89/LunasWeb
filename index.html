@@ -3,101 +3,174 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8e8ed">
+  <meta name="theme-color" content="#f5dce8">
   <title>LunasWeb</title>
   <style>
     * { box-sizing:border-box }
-    html { min-height:100%; background:#f8e8ed }
+    html { min-height:100%; background:#f5dce8 }
     body {
-      margin:0; min-height:100vh; padding:28px 18px;
-      color:#493d49; font-family:Arial,sans-serif;
-      background-color:#f8e8ed;
-      background-image:radial-gradient(#e5cbd5 1px,transparent 1px);
-      background-size:18px 18px;
+      margin:0; min-height:100vh; padding:34px 20px;
+      font-family:Arial,sans-serif; color:#493b4a;
+      background-color:#f5dce8;
+      background-image:radial-gradient(#d7a9c0 1.5px,transparent 1.5px);
+      background-size:22px 22px;
     }
-    .page { width:min(1050px,100%); margin:0 auto }
-    .top {
-      display:flex; justify-content:flex-end; gap:9px;
-      margin:0 0 13px;
+    .page { width:min(1080px,100%); margin:0 auto }
+    .topbar {
+      height:48px; display:flex; align-items:center; justify-content:flex-end;
+      gap:10px; margin:0 0 14px;
     }
-    .top span {
-      display:block; width:75px; height:23px; border-radius:20px;
-      background:#fff9fb; border:1px solid #ead6df;
+    .topbar span {
+      width:78px; height:28px; display:block; border-radius:7px;
+      background:#fff9fc; border:2px solid #dcaec4;
+      box-shadow:3px 3px 0 #dcaec4;
     }
-    .sheet {
-      min-height:690px; padding:22px; border:1px solid #fff;
-      border-radius:5px; background:#fffafd;
-      box-shadow:0 12px 35px #75546618;
+    .frame {
+      padding:20px; border:3px solid #bd8ca8; border-radius:12px;
+      background:#fff9fc; box-shadow:9px 9px 0 #d3a7bf, 0 18px 45px #8e54751c;
     }
     .layout {
-      display:grid; grid-template-columns:245px minmax(0,1fr);
-      gap:17px; min-height:644px;
+      display:grid; grid-template-columns:260px minmax(0,1fr);
+      gap:18px; min-height:660px;
     }
-    .side {
-      display:grid; grid-template-rows:185px 95px 1fr;
-      gap:13px; min-width:0;
+    .sidebar {
+      display:grid; grid-template-rows:190px 104px minmax(220px,1fr);
+      gap:14px; min-width:0;
     }
     .main {
-      display:grid; grid-template-rows:235px 1fr 125px;
-      gap:15px; min-width:0;
+      display:grid; grid-template-rows:230px minmax(230px,1fr) 130px;
+      gap:16px; min-width:0;
     }
-    .block {
-      min-width:0; border:1px dashed #e7cbd8;
-      border-radius:5px; background:#fff5f8;
+    .panel {
+      min-width:0; border:2px solid #cda4bb; border-radius:10px;
+      box-shadow:4px 4px 0 #e6c6d7;
     }
-    .profile { display:grid; place-items:center; background:#fcebf1 }
-    .profile::after {
-      content:""; width:92px; height:92px; border-radius:50%;
-      border:2px dashed #dfb8c9; background:#fff9fb;
+    .profile {
+      display:grid; place-items:center; background:#f7cfe0;
+      border-color:#c986a7;
     }
-    .side-short { background:#f7efff; border-color:#decdeb }
-    .side-large { background:#f1f7ed; border-color:#d4e4cb }
-    .hero { background:#fff0f4; border-color:#edcbd8 }
-    .middle {
+    .profile::before {
+      content:""; display:block; width:105px; height:105px;
+      border-radius:50%; background:#fff7fb;
+      border:5px solid #fff; outline:3px dashed #c986a7;
+      box-shadow:0 4px 0 #d99db9;
+    }
+    .navbox {
+      padding:14px; display:grid; grid-template-columns:repeat(2,1fr);
+      align-content:center; gap:10px; background:#e9dcfa;
+      border-color:#b7a0d2;
+    }
+    .navbox i {
+      display:block; height:24px; border-radius:7px;
+      background:#fffaff; border:2px solid #b7a0d2;
+      box-shadow:2px 2px 0 #c8b4df;
+    }
+    .sidebox {
+      background:#dcebd5; border-color:#9bb88f;
+      position:relative; overflow:hidden;
+    }
+    .sidebox::before,.sidebox::after {
+      content:""; position:absolute; left:15px; right:15px;
+      height:17px; border-radius:5px; background:#f7fff2;
+      border:1px solid #b4cba9;
+    }
+    .sidebox::before { top:18px }
+    .sidebox::after { top:47px; right:38px }
+    .hero {
+      background:#ffe3ec; border-color:#d99bb6;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:""; position:absolute; left:24px; top:26px;
+      width:46%; height:20px; border-radius:5px;
+      background:#fff8fb; border:2px solid #e5b6ca;
+      box-shadow:0 35px 0 -2px #fff8fb, 0 35px 0 0 #e5b6ca,
+                 0 70px 0 -2px #fff8fb, 0 70px 0 0 #e5b6ca;
+    }
+    .hero::after {
+      content:""; position:absolute; right:35px; top:32px;
+      width:105px; height:105px; border-radius:50%;
+      background:#f8bfd5; border:8px solid #fff7fb;
+      box-shadow:0 0 0 3px #d99bb6;
+    }
+    .columns {
       display:grid; grid-template-columns:1.15fr .85fr;
-      gap:15px; min-height:0;
+      gap:16px; min-height:0;
     }
-    .middle .block:first-child { background:#f4efff; border-color:#ded1ef }
-    .middle .block:last-child { background:#fff6e9; border-color:#efdfc4 }
-    .bottom { background:#eef6ed; border-color:#d5e5d1 }
-    @media (max-width:700px) {
-      body { padding:12px 9px }
-      .sheet { padding:12px; min-height:0 }
-      .layout { grid-template-columns:1fr; min-height:0; gap:12px }
-      .side {
-        grid-template-columns:90px minmax(0,1fr);
-        grid-template-rows:90px 65px;
-        gap:10px;
+    .content {
+      background:#e7ddfb; border-color:#b8a4d6;
+      position:relative; overflow:hidden;
+    }
+    .content::before {
+      content:""; position:absolute; left:16px; right:16px; top:16px;
+      height:65px; border-radius:7px; background:#faf7ff;
+      border:1px solid #c9b9e1;
+    }
+    .content::after {
+      content:""; position:absolute; left:16px; right:34px; top:96px;
+      height:13px; border-radius:5px; background:#faf7ff;
+      box-shadow:0 24px 0 #faf7ff, 0 48px 0 #faf7ff;
+    }
+    .content.alt { background:#ffedcc; border-color:#d6b77e }
+    .content.alt::before { background:#fff9eb; border-color:#e3c996 }
+    .content.alt::after {
+      background:#fff9eb; box-shadow:0 24px 0 #fff9eb, 0 48px 0 #fff9eb;
+    }
+    .bottom {
+      background:#dcebd5; border-color:#9bb88f;
+      position:relative;
+    }
+    .bottom::before {
+      content:""; position:absolute; left:18px; right:18px; top:18px;
+      height:18px; border-radius:5px; background:#f8fff4;
+      border:1px solid #b4cba9;
+    }
+    .bottom::after {
+      content:""; position:absolute; left:18px; right:38%; top:52px;
+      height:34px; border-radius:6px; background:#f8fff4;
+      border:1px solid #b4cba9;
+    }
+    @media (max-width:720px) {
+      body { padding:15px 10px }
+      .frame { padding:12px; border-width:2px; box-shadow:5px 5px 0 #d3a7bf }
+      .layout { grid-template-columns:1fr; gap:13px; min-height:0 }
+      .sidebar {
+        grid-template-columns:100px minmax(0,1fr);
+        grid-template-rows:100px 82px; gap:10px;
       }
       .profile { grid-row:span 2 }
-      .profile::after { width:56px; height:56px }
-      .side-large { grid-column:1 / -1; min-height:100px }
-      .main { grid-template-rows:180px auto 100px; gap:10px }
-      .middle { grid-template-columns:1fr 1fr; gap:10px; min-height:155px }
+      .profile::before { width:58px; height:58px; border-width:4px; outline-width:2px }
+      .navbox { padding:10px; gap:7px }
+      .navbox i { height:22px }
+      .sidebox { grid-column:1 / -1; min-height:120px }
+      .main { grid-template-rows:180px minmax(260px,auto) 110px; gap:12px }
+      .hero::after { width:76px; height:76px; right:20px; top:40px; border-width:6px }
+      .hero::before { left:16px; top:23px; width:42%; height:16px; box-shadow:0 29px 0 -2px #fff8fb, 0 29px 0 0 #e5b6ca, 0 58px 0 -2px #fff8fb, 0 58px 0 0 #e5b6ca }
+      .columns { gap:10px; min-height:260px }
     }
-    @media (max-width:380px) {
-      .middle { grid-template-columns:1fr; }
-      .middle .block { min-height:115px }
+    @media (max-width:390px) {
+      .columns { grid-template-columns:1fr }
+      .content { min-height:175px }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <div class="top" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="sheet">
-      <div class="layout">
-        <aside class="side" aria-hidden="true">
-          <div class="block profile"></div>
-          <div class="block side-short"></div>
-          <div class="block side-large"></div>
+    <div class="topbar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="frame">
+      <div class="layout" aria-hidden="true">
+        <aside class="sidebar">
+          <div class="panel profile"></div>
+          <div class="panel navbox"><i></i><i></i><i></i><i></i></div>
+          <div class="panel sidebox"></div>
         </aside>
-        <main class="main" aria-hidden="true">
-          <div class="block hero"></div>
-          <div class="middle">
-            <div class="block"></div>
-            <div class="block"></div>
+        <main class="main">
+          <div class="panel hero"></div>
+          <div class="columns">
+            <div class="panel content"></div>
+            <div class="panel content alt"></div>
           </div>
-          <div class="block bottom"></div>
+          <div class="panel bottom"></div>
         </main>
       </div>
     </div>
