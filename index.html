@@ -115,7 +115,7 @@
 
     @keyframes title-fly {
       0% { transform: translateX(0); opacity: 1; }
-      100% { transform: translateX(200vw); opacity: 0; }
+      100% { transform: translateX(300vw); opacity: 0; }
     }
 
     .disc-collectible {
@@ -176,6 +176,23 @@
 
     .disc-inventory.has-discs { display: flex; }
     .disc-inventory img { width: 25px; height: 25px; object-fit: contain; }
+
+    .reset-disc {
+      position: fixed;
+      z-index: 22;
+      right: 14px;
+      bottom: 58px;
+      padding: 7px 10px;
+      border: 1px solid #c83d88;
+      border-radius: 10px;
+      background: #fff0f8;
+      color: #8e245e;
+      font: 600 12px Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+
+    .reset-disc:hover { background: #ffe0f0; }
 
     .splash-text {
       position: absolute;
@@ -238,6 +255,7 @@
     <img src="disc1.png" alt="">
     <span id="discCount">0 discs</span>
   </div>
+  <button id="resetDisc" class="reset-disc" type="button">Reset disc</button>
 
   <script>
     (() => {
@@ -246,6 +264,7 @@
       const disc = document.getElementById("discCollectible");
       const inventory = document.getElementById("discInventory");
       const count = document.getElementById("discCount");
+      const resetButton = document.getElementById("resetDisc");
 
       function getDiscs() {
         try {
@@ -263,7 +282,7 @@
       }
 
       function launchDisc() {
-        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
+        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected") || title.classList.contains("is-gone")) return;
         title.classList.remove("is-flying", "is-gone");
         void title.offsetWidth;
         title.classList.add("is-flying");
@@ -293,6 +312,20 @@
         updateInventory();
       }
 
+      function resetDisc() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          console.warn("Could not reset disc inventory:", error);
+        }
+        title.classList.remove("is-flying", "is-gone");
+        disc.classList.remove("is-flying", "is-collected");
+        disc.style.opacity = "";
+        disc.style.pointerEvents = "";
+        updateInventory();
+      }
+
+      resetButton.addEventListener("click", resetDisc);
       title.addEventListener("click", launchDisc);
       title.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
