@@ -103,7 +103,7 @@
     .site-title:hover { filter: brightness(1.12); }
 
     .site-title.is-flying {
-      animation: title-fly .75s cubic-bezier(.2,.75,.25,1) both;
+      animation: title-fly 1.15s cubic-bezier(.2,.75,.25,1) both;
       pointer-events: none;
     }
 
@@ -115,7 +115,7 @@
 
     @keyframes title-fly {
       0% { transform: translate3d(0, 0, 0); opacity: 1; }
-      100% { transform: translate3d(250vw, 0, 0); opacity: 0; }
+      100% { transform: translate3d(calc(100vw + 100%), 0, 0); opacity: 0; }
     }
 
     .disc-collectible {
@@ -330,12 +330,10 @@
           console.warn("Could not reset disc inventory:", error);
         }
 
-        // Reset only the collectible. Do not bring the title back.
+        // Reset only the saved collection. Keep the disc hidden until the title is clicked again.
         disc.classList.remove("is-flying", "is-collected");
         disc.style.opacity = "";
         disc.style.pointerEvents = "";
-        void disc.offsetWidth;
-        disc.classList.add("is-flying");
         updateInventory();
       }
 
