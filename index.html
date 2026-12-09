@@ -230,9 +230,19 @@
 
 
 
-    .about-description {
-      max-width: 490px;
+    .about-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      max-width: 520px;
       margin: 72px auto 0;
+    }
+
+    .about-description {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
       padding: 18px 20px;
       color: #fff0fa;
       background: rgba(110, 20, 75, .22);
@@ -240,6 +250,15 @@
       font: 16px/1.7 Arial, sans-serif;
       text-align: left;
       overflow-wrap: anywhere;
+    }
+
+    .about-gif {
+      display: block;
+      flex: 0 0 120px;
+      width: 120px;
+      max-width: 28%;
+      height: auto;
+      object-fit: contain;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -262,6 +281,21 @@
       .splash-text {
         font-size: clamp(14px, 4vw, 17px);
       }
+
+      .about-row {
+        gap: 10px;
+        margin-top: 60px;
+      }
+
+      .about-description {
+        padding: 14px;
+        font-size: 14px;
+      }
+
+      .about-gif {
+        flex-basis: 88px;
+        width: 88px;
+      }
     }
   </style>
 </head>
@@ -275,7 +309,10 @@
       <span class="splash-text">This is so cool!</span>
       <img id="discCollectible" class="disc-collectible" src="disc1.png" alt="Collectible disc" role="button" tabindex="0" aria-label="Pick up disc">
     </div>
-    <p class="about-description">Hi! Im Luna, but I also go by LunarArrow89 on the internet! I am 12 years old, and I love coding! I have learned many coding languages including HTML, CSS, JavaScript, and python! I LOVE the internet and technology and I made this website so people could know about me!</p>
+    <div class="about-row">
+      <p class="about-description">Hi! Im Luna, but I also go by LunarArrow89 on the internet! I am 12 years old, and I love coding! I have learned many coding languages including HTML, CSS, JavaScript, and python! I LOVE the internet and technology and I made this website so people could know about me!</p>
+      <img class="about-gif" src="luna.gif" alt="Luna animated GIF">
+    </div>
   </main>
   <div id="discInventory" class="disc-inventory" aria-live="polite">
     <img src="disc1.png" alt="">
