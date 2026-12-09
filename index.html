@@ -95,6 +95,81 @@
       50% { translate: 0 7px; }
     }
 
+    .site-title {
+      cursor: pointer;
+      transition: filter .2s ease;
+    }
+
+    .site-title:hover { filter: brightness(1.12); }
+
+    .site-title.is-flying {
+      animation: title-fly .75s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    @keyframes title-fly {
+      0% { transform: translateX(0); }
+      65% { transform: translateX(110vw); opacity: 1; }
+      66%, 100% { transform: translateX(0); opacity: 1; }
+    }
+
+    .disc-collectible {
+      position: fixed;
+      z-index: 20;
+      top: 50%;
+      left: 50%;
+      width: clamp(64px, 12vw, 104px);
+      height: auto;
+      max-height: 24vh;
+      object-fit: contain;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,.25));
+    }
+
+    .disc-collectible.is-flying {
+      opacity: 1;
+      pointer-events: auto;
+      animation: disc-fly .85s cubic-bezier(.15,.75,.25,1) both;
+    }
+
+    .disc-collectible:hover { scale: 1.08; }
+
+    @keyframes disc-fly {
+      from { transform: translate(-50%, -50%) translateX(0) rotate(0); }
+      to { transform: translate(-50%, -50%) translateX(min(36vw, 300px)) rotate(540deg); }
+    }
+
+    .disc-collectible.is-collected {
+      animation: disc-pickup .45s ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes disc-pickup {
+      to { transform: translate(-50%, -50%) scale(.15) rotate(720deg); opacity: 0; }
+    }
+
+    .disc-inventory {
+      position: fixed;
+      z-index: 21;
+      right: 14px;
+      bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid #c83d88;
+      border-radius: 10px;
+      background: #fff0f8;
+      color: #8e245e;
+      font: 600 13px Arial, sans-serif;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+
+    .disc-inventory.has-discs { display: flex; }
+    .disc-inventory img { width: 25px; height: 25px; object-fit: contain; }
+
     .splash-text {
       position: absolute;
       right: -12px;
@@ -147,9 +222,82 @@
 <body>
   <main class="page" aria-label="Empty page">
     <div class="title-area">
-      <h1 class="site-title" data-text="LUNAS WEB">LUNAS WEB</h1>
+      <h1 class="site-title" id="siteTitle" data-text="LUNAS WEB" role="button" tabindex="0" aria-label="Launch the disc">LUNAS WEB</h1>
       <span class="splash-text">This is so cool!</span>
     </div>
   </main>
+
+  <img id="discCollectible" class="disc-collectible" src="disc1.png" alt="Collectible disc" role="button" tabindex="0" aria-label="Pick up disc">
+  <div id="discInventory" class="disc-inventory" aria-live="polite">
+    <img src="disc1.png" alt="">
+    <span id="discCount">0 discs</span>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "lunasWebDiscs";
+      const title = document.getElementById("siteTitle");
+      const disc = document.getElementById("discCollectible");
+      const inventory = document.getElementById("discInventory");
+      const count = document.getElementById("discCount");
+
+      function getDiscs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(saved) ? [...new Set(saved)] : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function updateInventory() {
+        const discs = getDiscs();
+        inventory.classList.toggle("has-discs", discs.length > 0);
+        count.textContent = discs.length + (discs.length === 1 ? " disc" : " discs");
+      }
+
+      function launchDisc() {
+        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
+        title.classList.remove("is-flying");
+        void title.offsetWidth;
+        title.classList.add("is-flying");
+        disc.classList.remove("is-collected", "is-flying");
+        void disc.offsetWidth;
+        disc.classList.add("is-flying");
+      }
+
+      function collectDisc() {
+        if (!disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
+        const discs = getDiscs();
+        if (!discs.includes("disc1")) {
+          discs.push("disc1");
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(discs));
+          } catch (error) {
+            console.warn("Could not save disc inventory:", error);
+          }
+        }
+        disc.classList.add("is-collected");
+        updateInventory();
+      }
+
+      title.addEventListener("click", launchDisc);
+      title.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          launchDisc();
+        }
+      });
+      disc.addEventListener("click", collectDisc);
+      disc.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          collectDisc();
+        }
+      });
+
+      updateInventory();
+    })();
+  </script>
 </body>
 </html>
