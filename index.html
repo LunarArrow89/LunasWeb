@@ -103,7 +103,7 @@
     .site-title:hover { filter: brightness(1.12); }
 
     .site-title.is-flying {
-      animation: title-fly 1.15s cubic-bezier(.2,.75,.25,1) both;
+      animation: title-fly .35s ease-out both;
       pointer-events: none;
     }
 
@@ -115,7 +115,7 @@
 
     @keyframes title-fly {
       0% { transform: translate3d(0, 0, 0); opacity: 1; }
-      100% { transform: translate3d(calc(100vw + 100%), 0, 0); opacity: 0; }
+      100% { transform: translate3d(0, 0, 0); opacity: 0; }
     }
 
     .disc-collectible {
