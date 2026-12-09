@@ -3,187 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7e9df">
-  <meta name="description" content="A tiny corner of the internet, made your own.">
-  <title>my little corner of the internet</title>
+  <meta name="theme-color" content="#f8e8ed">
+  <title>LunasWeb</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap');
-    :root {
-      --paper:#fffaf4; --ink:#302b31; --muted:#81757c; --pink:#f4b8c8;
-      --peach:#f8d5bd; --lilac:#d9c9f3; --green:#cfe3d0; --line:#eaded7;
-      --shadow:0 14px 35px rgba(75,48,55,.10);
-    }
     * { box-sizing:border-box }
-    html { scroll-behavior:smooth }
+    html { min-height:100%; background:#f8e8ed }
     body {
-      margin:0; min-height:100vh; color:var(--ink);
-      background-color:#f7e9df;
-      background-image:radial-gradient(#d8b9ae 1px,transparent 1px);
-      background-size:17px 17px;
-      font-family:'DM Sans',sans-serif;
+      margin:0; min-height:100vh; padding:28px 18px;
+      color:#493d49; font-family:Arial,sans-serif;
+      background-color:#f8e8ed;
+      background-image:radial-gradient(#e5cbd5 1px,transparent 1px);
+      background-size:18px 18px;
     }
-    button,a { font:inherit }
-    a { color:inherit }
-    .site { width:min(1100px,calc(100% - 36px)); margin:28px auto 48px }
-    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 4px 16px }
-    .brand { font-family:'Kalam',cursive; font-size:1.25rem; font-weight:700; transform:rotate(-2deg) }
-    .top-note { color:#77676d; font: .72rem 'DM Mono',monospace; text-align:right }
-    .paper {
-      background:var(--paper); border:1px solid rgba(255,255,255,.85);
-      border-radius:9px; box-shadow:var(--shadow); position:relative;
+    .page { width:min(1050px,100%); margin:0 auto }
+    .top {
+      display:flex; justify-content:flex-end; gap:9px;
+      margin:0 0 13px;
     }
-    .layout { display:grid; grid-template-columns:270px minmax(0,1fr); gap:18px; align-items:start }
-    aside { padding:22px; position:sticky; top:16px }
-    .avatar-wrap { width:116px; height:116px; margin:4px auto 14px; padding:6px; background:var(--pink); border-radius:50%; transform:rotate(-5deg) }
-    .avatar { display:grid; place-items:center; width:100%; height:100%; border:2px dashed rgba(70,45,55,.35); border-radius:50%; background:#ffe8ec; font-size:3.3rem }
-    h1,h2,h3,p { margin-top:0 }
-    .name { margin:0; text-align:center; font:700 1.75rem 'Kalam',cursive }
-    .handle { text-align:center; color:var(--muted); font: .72rem 'DM Mono',monospace; margin:0 0 16px }
-    .bio { text-align:center; font-size:.9rem; line-height:1.65; margin:0 auto 17px; max-width:220px }
-    .tiny-label { color:var(--muted); font: .65rem 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; margin:18px 0 9px }
-    .nav { display:grid; gap:7px }
-    .nav a { text-decoration:none; background:#fff; border:1px solid var(--line); padding:10px 12px; border-radius:6px; font-size:.86rem; transition:transform .18s,background .18s }
-    .nav a:hover { background:#fff0f3; transform:translateX(3px) }
-    .status { padding:11px 12px; background:#f1f5e9; border:1px dashed #c6d7bb; border-radius:7px; font-size:.78rem; line-height:1.5 }
-    .socials { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:15px }
-    .socials a { text-decoration:none; font-size:.72rem; padding:6px 9px; border-radius:99px; background:#f4eafa }
-    main { min-width:0; display:grid; gap:18px }
-    .hero { padding:clamp(24px,5vw,52px); overflow:hidden; background:linear-gradient(125deg,#fffaf4 0%,#fff4f1 58%,#f4efff 100%) }
-    .eyebrow { font: .7rem 'DM Mono',monospace; color:#9a737e; letter-spacing:.14em; text-transform:uppercase }
-    .splash-text { display:inline-block; margin:13px 0 3px 8px; color:#ffff55; font:800 clamp(.95rem,2.2vw,1.25rem)/1 'DM Sans',sans-serif; letter-spacing:-.04em; transform:rotate(-13deg); transform-origin:left center; text-shadow:2px 2px 0 #3b3b3b, -1px -1px 0 #3b3b3b, 1px -1px 0 #3b3b3b, -1px 1px 0 #3b3b3b; }
-    .hero h2 { font:700 clamp(2.4rem,7vw,5.1rem)/.98 'Kalam',cursive; letter-spacing:-.045em; max-width:650px; margin:14px 0 }
-    .hero h2 span { color:#d77e9c; text-decoration:underline; text-decoration-style:wavy; text-decoration-thickness:2px; text-underline-offset:7px }
-    .hero p { color:#746a70; max-width:460px; line-height:1.7; font-size:.95rem; margin-bottom:20px }
-    .sticker { position:absolute; right:7%; top:17%; font-size:clamp(2.8rem,7vw,5.2rem); transform:rotate(13deg); filter:drop-shadow(2px 4px 0 #f4c7d1) }
-    .pill { display:inline-block; padding:10px 16px; border-radius:99px; text-decoration:none; background:var(--ink); color:white; font-size:.82rem; transition:transform .18s }
-    .pill:hover { transform:translateY(-3px) rotate(-1deg) }
-    .section { padding:23px }
-    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:15px }
-    .section h3 { font:700 1.45rem 'Kalam',cursive; margin:0 }
-    .section-head small { color:var(--muted); font: .65rem 'DM Mono',monospace }
-    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
-    .mini-card { min-width:0; padding:16px; min-height:126px; border-radius:7px; border:1px solid rgba(80,50,60,.08); transition:transform .18s }
-    .mini-card:hover { transform:translateY(-3px) rotate(-.5deg) }
-    .mini-card:nth-child(1) { background:#fce5eb; transform:rotate(-.6deg) }
-    .mini-card:nth-child(2) { background:#eee8fc; transform:rotate(.6deg) }
-    .mini-card:nth-child(3) { background:#e8f1e5; transform:rotate(.5deg) }
-    .mini-card:nth-child(4) { background:#fff0d9; transform:rotate(-.5deg) }
-    .mini-card .emoji { font-size:1.5rem }
-    .mini-card h4 { margin:8px 0 4px; font-size:.95rem }
-    .mini-card p { margin:0; color:#71666b; font-size:.78rem; line-height:1.5 }
-    .guestbook { display:grid; grid-template-columns:1fr auto; gap:10px }
-    .guestbook input { width:100%; min-width:0; padding:12px 13px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); outline:none }
-    .guestbook input:focus { border-color:#d58da4; box-shadow:0 0 0 3px #f8e1e8 }
-    .guestbook button { border:0; border-radius:6px; padding:0 16px; background:#e9dafa; color:#493b58; font-weight:700; cursor:pointer }
-    .entries { display:grid; gap:8px; margin-top:12px }
-    .entry { padding:10px 12px; border-left:3px solid var(--pink); background:#fff7f8; font-size:.82rem; overflow-wrap:anywhere }
-    footer { text-align:center; color:#84777d; font: .68rem 'DM Mono',monospace; padding:5px 0 0 }
-    .sparkle { color:#d68aa0 }
-    @media (max-width:760px) {
-      .site { width:min(100% - 22px,620px); margin:14px auto 30px }
-      .layout { grid-template-columns:1fr; gap:13px }
-      aside { position:static; padding:18px }
-      .profile-top { display:grid; grid-template-columns:78px minmax(0,1fr); column-gap:14px; align-items:center }
-      .avatar-wrap { width:76px; height:76px; grid-row:span 2; margin:0; padding:4px }
-      .avatar { font-size:2.2rem }
-      .name,.handle { text-align:left }
-      .name { align-self:end; font-size:1.5rem }
-      .handle { align-self:start; margin:0 }
-      .bio { max-width:none; margin:14px 0 12px; text-align:left }
-      .tiny-label { margin-top:13px }
-      .nav { grid-template-columns:repeat(3,minmax(0,1fr)) }
-      .nav a { text-align:center; padding:9px 5px; font-size:.78rem }
-      .status,.socials { display:none }
-      .hero { padding:29px 22px 32px }
-      .hero h2 { max-width:80%; font-size:clamp(2.4rem,12vw,4.1rem) }
-      .sticker { right:5%; top:18%; font-size:2.8rem }
+    .top span {
+      display:block; width:75px; height:23px; border-radius:20px;
+      background:#fff9fb; border:1px solid #ead6df;
     }
-    @media (max-width:420px) {
-      .topbar { align-items:flex-start }
-      .top-note { max-width:130px; line-height:1.5 }
-      .nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
-      .cards { grid-template-columns:1fr }
-      .mini-card { min-height:0 }
-      .guestbook { grid-template-columns:1fr }
-      .guestbook button { min-height:42px }
-      .section { padding:18px }
+    .sheet {
+      min-height:690px; padding:22px; border:1px solid #fff;
+      border-radius:5px; background:#fffafd;
+      box-shadow:0 12px 35px #75546618;
     }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important } }
+    .layout {
+      display:grid; grid-template-columns:245px minmax(0,1fr);
+      gap:17px; min-height:644px;
+    }
+    .side {
+      display:grid; grid-template-rows:185px 95px 1fr;
+      gap:13px; min-width:0;
+    }
+    .main {
+      display:grid; grid-template-rows:235px 1fr 125px;
+      gap:15px; min-width:0;
+    }
+    .block {
+      min-width:0; border:1px dashed #e7cbd8;
+      border-radius:5px; background:#fff5f8;
+    }
+    .profile { display:grid; place-items:center; background:#fcebf1 }
+    .profile::after {
+      content:""; width:92px; height:92px; border-radius:50%;
+      border:2px dashed #dfb8c9; background:#fff9fb;
+    }
+    .side-short { background:#f7efff; border-color:#decdeb }
+    .side-large { background:#f1f7ed; border-color:#d4e4cb }
+    .hero { background:#fff0f4; border-color:#edcbd8 }
+    .middle {
+      display:grid; grid-template-columns:1.15fr .85fr;
+      gap:15px; min-height:0;
+    }
+    .middle .block:first-child { background:#f4efff; border-color:#ded1ef }
+    .middle .block:last-child { background:#fff6e9; border-color:#efdfc4 }
+    .bottom { background:#eef6ed; border-color:#d5e5d1 }
+    @media (max-width:700px) {
+      body { padding:12px 9px }
+      .sheet { padding:12px; min-height:0 }
+      .layout { grid-template-columns:1fr; min-height:0; gap:12px }
+      .side {
+        grid-template-columns:90px minmax(0,1fr);
+        grid-template-rows:90px 65px;
+        gap:10px;
+      }
+      .profile { grid-row:span 2 }
+      .profile::after { width:56px; height:56px }
+      .side-large { grid-column:1 / -1; min-height:100px }
+      .main { grid-template-rows:180px auto 100px; gap:10px }
+      .middle { grid-template-columns:1fr 1fr; gap:10px; min-height:155px }
+    }
+    @media (max-width:380px) {
+      .middle { grid-template-columns:1fr; }
+      .middle .block { min-height:115px }
+    }
   </style>
 </head>
 <body>
-  <div class="site">
-    <header class="topbar">
-      <div class="brand">✿ my little corner</div>
-      <div class="top-note">a website made with a little love<br>✧ best viewed with curiosity ✧</div>
-    </header>
-    <div class="layout">
-      <aside class="paper">
-        <div class="profile-top">
-          <div class="avatar-wrap"><div class="avatar" aria-label="Placeholder avatar">🌷</div></div>
-          <h1 class="name">your name here</h1>
-          <p class="handle">@yourusername</p>
-        </div>
-        <p class="bio">Hiii! Welcome to my tiny corner of the internet. Have a look around and make yourself at home ♡</p>
-        <div class="tiny-label">✧ explore ✧</div>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#about">♡ about</a>
-          <a href="#interests">✿ interests</a>
-          <a href="#favorites">☆ favorites</a>
-          <a href="#guestbook">✎ guestbook</a>
-        </nav>
-        <div class="tiny-label">currently...</div>
-        <div class="status">♫ listening to: your favorite song<br>☁ feeling: whimsical<br>✧ doing: making stuff</div>
-        <div class="socials"><a href="#guestbook">say hello</a><a href="#favorites">my favorites</a></div>
-      </aside>
-      <main>
-        <section class="paper hero" id="about">
-          <div class="eyebrow">✧ hello, internet stranger ✧</div>
-          <div class="splash-text">This is so cool!</div>
-          <h2>Welcome to my <span>little world.</span></h2>
-          <p>A personal website for all the things I like, make, collect, and want to share. No algorithm, just vibes.</p>
-          <a class="pill" href="#interests">take a look around →</a>
-          <div class="sticker" aria-hidden="true">✿</div>
-        </section>
-        <section class="paper section" id="interests">
-          <div class="section-head"><h3>Things I adore</h3><small>A FEW CURRENT OBSESSIONS</small></div>
-          <div class="cards">
-            <article class="mini-card"><div class="emoji">🎮</div><h4>Games</h4><p>Favorite games, characters, and little adventures.</p></article>
-            <article class="mini-card"><div class="emoji">🎨</div><h4>Art & making</h4><p>Drawings, projects, experiments, and WIPs.</p></article>
-            <article class="mini-card"><div class="emoji">🎧</div><h4>Music</h4><p Songs on repeat and sounds I can't stop thinking about.</p></article>
-            <article class="mini-card"><div class="emoji">🌱</div><h4>Random stuff</h4><p>Little things that make an ordinary day better.</p></article>
+  <div class="page">
+    <div class="top" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="sheet">
+      <div class="layout">
+        <aside class="side" aria-hidden="true">
+          <div class="block profile"></div>
+          <div class="block side-short"></div>
+          <div class="block side-large"></div>
+        </aside>
+        <main class="main" aria-hidden="true">
+          <div class="block hero"></div>
+          <div class="middle">
+            <div class="block"></div>
+            <div class="block"></div>
           </div>
-        </section>
-        <section class="paper section" id="favorites">
-          <div class="section-head"><h3>My favorites ☆</h3><small>THE GOOD STUFF</small></div>
-          <p style="color:#746a70;font-size:.88rem;line-height:1.7;margin:0">This space is yours. Add favorite websites, playlists, videos, photos, GIFs, art, or whatever makes this page feel like you. <span class="sparkle">✧</span></p>
-        </section>
-        <section class="paper section" id="guestbook">
-          <div class="section-head"><h3>Leave a little note</h3><small>GUESTBOOK</small></div>
-          <form class="guestbook" id="guestForm">
-            <input id="guestMessage" maxlength="180" placeholder="Write something nice..." aria-label="Guestbook message" required>
-            <button type="submit">sign ♡</button>
-          </form>
-          <div class="entries" id="entries" aria-live="polite"></div>
-        </section>
-        <footer>made of pixels, daydreams & <span class="sparkle">♡</span> · 2026</footer>
-      </main>
+          <div class="block bottom"></div>
+        </main>
+      </div>
     </div>
   </div>
-  <script>
-    const form = document.getElementById('guestForm');
-    const field = document.getElementById('guestMessage');
-    const entries = document.getElementById('entries');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const value = field.value.trim();
-      if (!value) return;
-      const note = document.createElement('div');
-      note.className = 'entry';
-      note.textContent = '♡ ' + value;
-      entries.prepend(note);
-      field.value = '';
-    });
-  </script>
 </body>
 </html>
