@@ -107,10 +107,15 @@
       pointer-events: none;
     }
 
+    .site-title.is-gone {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     @keyframes title-fly {
       0% { transform: translateX(0); opacity: 1; }
-      65% { transform: translateX(110vw); opacity: 1; }
-      66%, 100% { transform: translateX(110vw); opacity: 0; }
+      100% { transform: translateX(200vw); opacity: 0; }
     }
 
     .disc-collectible {
@@ -258,13 +263,19 @@
 
       function launchDisc() {
         if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
-        title.classList.remove("is-flying");
+        title.classList.remove("is-flying", "is-gone");
         void title.offsetWidth;
         title.classList.add("is-flying");
         disc.classList.remove("is-collected", "is-flying");
         void disc.offsetWidth;
         disc.classList.add("is-flying");
       }
+
+      title.addEventListener("animationend", event => {
+        if (event.animationName === "title-fly") {
+          title.classList.add("is-gone");
+        }
+      });
 
       function collectDisc() {
         if (!disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
