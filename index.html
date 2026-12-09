@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeeee">
-  <title>LunasWeb</title>
+  <title>Lunas website</title>
   <style>
     @font-face {
       font-family: "Mojangles";
@@ -39,26 +39,40 @@
       flex: 0 0 auto;
     }
 
-    .splash-title {
+    .site-title {
       margin: 0;
-      color: #fb13f4;
-      font-family: "Mojangles", "Minecraft", monospace;
-      font-size: clamp(30px, 7vw, 54px);
+      color: #222222;
+      font-family: Arial, sans-serif;
+      font-size: clamp(28px, 6vw, 42px);
       line-height: 1.2;
       font-weight: 700;
       text-align: center;
+    }
+
+    .splash-text {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 22px auto 0;
+      color: #fb13f4;
+      font-family: "Mojangles", "Minecraft", monospace;
+      font-size: clamp(18px, 4vw, 25px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
       overflow-wrap: anywhere;
-      animation: splash-throb 1.25s ease-in-out infinite;
+      transform: rotate(-12deg);
+      animation: splash-throb 1.1s ease-in-out infinite;
       transform-origin: center;
     }
 
     @keyframes splash-throb {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.09); }
+      0%, 100% { scale: 1; }
+      50% { scale: 1.12; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .splash-title { animation: none; }
+      .splash-text { animation: none; }
     }
 
     @media (max-width: 640px) {
@@ -70,15 +84,20 @@
         padding: 28px 16px;
       }
 
-      .splash-title {
-        font-size: clamp(28px, 9vw, 44px);
+      .site-title {
+        font-size: clamp(26px, 8vw, 36px);
+      }
+
+      .splash-text {
+        font-size: clamp(17px, 5vw, 22px);
       }
     }
   </style>
 </head>
 <body>
   <main class="page" aria-label="Empty page">
-    <h1 class="splash-title">This is so cool!</h1>
+    <h1 class="site-title">Lunas website</h1>
+    <span class="splash-text">This is so cool!</span>
   </main>
 </body>
 </html>
