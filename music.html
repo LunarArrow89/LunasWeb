@@ -47,9 +47,70 @@
       background: rgba(0,0,0,.12);
     }
     .back:hover { background: rgba(0,0,0,.22); }
+    .player {
+      width: min(390px, 100%);
+      margin: 76px auto 0;
+      padding: 24px 20px;
+      color: #fff;
+      background: rgba(91, 17, 62, .22);
+      border: 1px solid rgba(255,255,255,.45);
+    }
+    .player h2 {
+      margin: 0 0 20px;
+      font-size: 20px;
+    }
+    .disc-slot {
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 20px;
+      border: 5px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(70, 10, 48, .22);
+      overflow: hidden;
+    }
+    .disc-slot img {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      display: none;
+    }
+    .disc-slot.has-disc img { display: block; }
+    .disc-slot.has-disc img.spinning { animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-label { font-size: 13px; opacity: .9; }
+    .disc-slot.has-disc .empty-label { display: none; }
+    label { display: block; margin: 0 0 8px; font-weight: 700; }
+    select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid rgba(255,255,255,.7);
+      background: #fff1f8;
+      color: #642044;
+      font-size: 15px;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,.7);
+      background: #ffe1f0;
+      color: #76224f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #fff; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #status { min-height: 20px; margin: 16px 0 0; font-size: 13px; }
     @media (max-width: 640px) {
       body { padding: 12px; }
       .page { width: 100%; min-height: calc(100svh - 24px); padding: 30px 16px; }
+      .player { margin-top: 68px; }
     }
   </style>
 </head>
@@ -57,6 +118,107 @@
   <main class="page">
     <a class="back" href="index.html">← Back</a>
     <h1>MUSIC</h1>
+
+    <section class="player" aria-label="Music player">
+      <h2>Disc Player</h2>
+      <div class="disc-slot" id="discSlot">
+        <img id="discImage" src="disc1.png" alt="Disc 1">
+        <span class="empty-label">No disc inserted</span>
+      </div>
+
+      <label for="discSelect">Select a disc</label>
+      <select id="discSelect">
+        <option value="">Checking your collection...</option>
+      </select>
+
+      <div class="controls">
+        <button id="insertButton" type="button" disabled>Insert disc</button>
+        <button id="ejectButton" type="button" disabled>Eject</button>
+      </div>
+      <p id="status" role="status">Choose a disc from your collection.</p>
+      <audio id="discAudio" src="Disc1.wav" preload="none"></audio>
+    </section>
   </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "lunasWebDiscs";
+      const select = document.getElementById("discSelect");
+      const insertButton = document.getElementById("insertButton");
+      const ejectButton = document.getElementById("ejectButton");
+      const slot = document.getElementById("discSlot");
+      const image = document.getElementById("discImage");
+      const audio = document.getElementById("discAudio");
+      const status = document.getElementById("status");
+
+      function getCollectedDiscs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(saved) ? [...new Set(saved)] : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function refreshCollection() {
+        const collected = getCollectedDiscs();
+        select.replaceChildren();
+
+        if (collected.includes("disc1")) {
+          const option = document.createElement("option");
+          option.value = "disc1";
+          option.textContent = "Disc 1";
+          select.append(option);
+          select.disabled = false;
+          insertButton.disabled = false;
+          status.textContent = "Disc 1 is in your collection. Insert it to play.";
+        } else {
+          const option = document.createElement("option");
+          option.value = "";
+          option.textContent = "No discs collected yet";
+          select.append(option);
+          select.disabled = true;
+          insertButton.disabled = true;
+          status.textContent = "Find and collect a music disc on the home page first.";
+        }
+      }
+
+      insertButton.addEventListener("click", async () => {
+        if (select.value !== "disc1" || !getCollectedDiscs().includes("disc1")) return;
+
+        audio.pause();
+        audio.currentTime = 0;
+        slot.classList.add("has-disc");
+        image.classList.add("spinning");
+        ejectButton.disabled = false;
+        status.textContent = "Disc 1 is playing.";
+
+        try {
+          await audio.play();
+        } catch {
+          image.classList.remove("spinning");
+          status.textContent = "Couldn't start playback. Press Insert disc to try again.";
+        }
+      });
+
+      function ejectDisc() {
+        audio.pause();
+        audio.currentTime = 0;
+        slot.classList.remove("has-disc");
+        image.classList.remove("spinning");
+        ejectButton.disabled = true;
+        status.textContent = "Disc ejected.";
+      }
+
+      ejectButton.addEventListener("click", ejectDisc);
+      audio.addEventListener("ended", () => {
+        image.classList.remove("spinning");
+        status.textContent = "Disc 1 finished playing.";
+      });
+
+      window.addEventListener("storage", refreshCollection);
+      refreshCollection();
+    })();
+  </script>
 </body>
 </html>
