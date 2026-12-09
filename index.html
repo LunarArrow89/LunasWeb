@@ -50,6 +50,10 @@
     main { min-width:0; display:grid; gap:18px }
     .hero { padding:clamp(24px,5vw,52px); overflow:hidden; background:linear-gradient(125deg,#fffaf4 0%,#fff4f1 58%,#f4efff 100%) }
     .eyebrow { font: .7rem 'DM Mono',monospace; color:#9a737e; letter-spacing:.14em; text-transform:uppercase }
+    .splash-text { display:inline-block; position:relative; z-index:1; margin:13px 0 3px; padding:7px 16px 9px; color:#fb13f4; font:800 clamp(1.35rem,4vw,2.35rem)/1 'DM Sans',sans-serif; letter-spacing:-.065em; transform:rotate(-3deg); background:#fff; border:3px solid #fb13f4; border-radius:12px 15px 10px 14px; text-shadow:2px 2px 0 #ffd6fa; box-shadow:5px 5px 0 #fb13f4, 9px 9px 0 rgba(251,19,244,.13); }
+    .splash-text::before,.splash-text::after { content:'✦'; position:absolute; color:#fb13f4; font-size:.7em; }
+    .splash-text::before { left:-17px; top:-15px; transform:rotate(-15deg) }
+    .splash-text::after { right:-15px; bottom:-13px; transform:rotate(15deg) }
     .hero h2 { font:700 clamp(2.4rem,7vw,5.1rem)/.98 'Kalam',cursive; letter-spacing:-.045em; max-width:650px; margin:14px 0 }
     .hero h2 span { color:#d77e9c; text-decoration:underline; text-decoration-style:wavy; text-decoration-thickness:2px; text-underline-offset:7px }
     .hero p { color:#746a70; max-width:460px; line-height:1.7; font-size:.95rem; margin-bottom:20px }
@@ -138,6 +142,7 @@
       <main>
         <section class="paper hero" id="about">
           <div class="eyebrow">✧ hello, internet stranger ✧</div>
+          <div class="splash-text">This is so cool!</div>
           <h2>Welcome to my <span>little world.</span></h2>
           <p>A personal website for all the things I like, make, collect, and want to share. No algorithm, just vibes.</p>
           <a class="pill" href="#interests">take a look around →</a>
