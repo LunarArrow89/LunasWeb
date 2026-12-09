@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#eeeeee">
   <title>LunasWeb</title>
   <style>
+    @font-face {
+      font-family: "Mojangles";
+      src: url("https://www.minecraft.net/etc.clientlibs/minecraftnet/clientlibs/clientlib-site/resources/fonts/Minecraft-Seven_v2.woff2") format("woff2");
+      font-display: swap;
+    }
+
     * { box-sizing: border-box; }
 
     html, body {
@@ -27,24 +33,52 @@
     .page {
       width: min(600px, 100%);
       min-height: 820px;
+      padding: 34px 24px;
       background: #ffffff;
       border: 1px solid #dedede;
       flex: 0 0 auto;
     }
 
+    .splash-title {
+      margin: 0;
+      color: #fb13f4;
+      font-family: "Mojangles", "Minecraft", monospace;
+      font-size: clamp(30px, 7vw, 54px);
+      line-height: 1.2;
+      font-weight: 700;
+      text-align: center;
+      overflow-wrap: anywhere;
+      animation: splash-throb 1.25s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes splash-throb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-title { animation: none; }
+    }
+
     @media (max-width: 640px) {
-      body {
-        padding: 12px;
-      }
+      body { padding: 12px; }
 
       .page {
         width: 100%;
         min-height: calc(100svh - 24px);
+        padding: 28px 16px;
+      }
+
+      .splash-title {
+        font-size: clamp(28px, 9vw, 44px);
       }
     }
   </style>
 </head>
 <body>
-  <main class="page" aria-label="Empty page"></main>
+  <main class="page" aria-label="Empty page">
+    <h1 class="splash-title">This is so cool!</h1>
+  </main>
 </body>
 </html>
