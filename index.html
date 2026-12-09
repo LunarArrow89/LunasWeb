@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeeee">
-  <title>Lunas website</title>
+  <title>LUNAS WEB</title>
   <style>
     @font-face {
       font-family: "Mojangles";
@@ -41,12 +41,24 @@
 
     .site-title {
       margin: 0;
-      color: #222222;
-      font-family: Arial, sans-serif;
-      font-size: clamp(28px, 6vw, 42px);
-      line-height: 1.2;
-      font-weight: 700;
+      color: var(--ink, #222222);
+      font: 600 clamp(27px, 5vw, 34px)/1.1 "JetBrains Mono", monospace;
+      letter-spacing: .08em;
       text-align: center;
+      text-shadow:
+        1px 1px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 80%, #000),
+        2px 2px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 70%, #000),
+        3px 3px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 60%, #000),
+        4px 4px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 50%, #000),
+        5px 5px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 40%, #000),
+        6px 6px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 30%, #000),
+        7px 7px 12px rgba(0, 0, 0, .5);
+      animation: fx-extrude 3s ease-in-out infinite;
+    }
+
+    @keyframes fx-extrude {
+      0%, 100% { transform: rotate(-3.5deg) translateY(2px); }
+      50% { transform: rotate(3.5deg) translateY(-4px); }
     }
 
     .splash-text {
@@ -85,7 +97,7 @@
       }
 
       .site-title {
-        font-size: clamp(26px, 8vw, 36px);
+        font-size: clamp(24px, 7vw, 32px);
       }
 
       .splash-text {
@@ -96,7 +108,7 @@
 </head>
 <body>
   <main class="page" aria-label="Empty page">
-    <h1 class="site-title">Lunas website</h1>
+    <h1 class="site-title">LUNAS WEB</h1>
     <span class="splash-text">This is so cool!</span>
   </main>
 </body>
