@@ -3,177 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5dce8">
+  <meta name="theme-color" content="#ffffff">
   <title>LunasWeb</title>
   <style>
-    * { box-sizing:border-box }
-    html { min-height:100%; background:#f5dce8 }
-    body {
-      margin:0; min-height:100vh; padding:34px 20px;
-      font-family:Arial,sans-serif; color:#493b4a;
-      background-color:#f5dce8;
-      background-image:radial-gradient(#d7a9c0 1.5px,transparent 1.5px);
-      background-size:22px 22px;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #fff; }
+    body { font-family: Arial, sans-serif; }
+    .page {
+      width: min(900px, calc(100% - 32px));
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #fff;
     }
-    .page { width:min(1080px,100%); margin:0 auto }
-    .topbar {
-      height:48px; display:flex; align-items:center; justify-content:flex-end;
-      gap:10px; margin:0 0 14px;
-    }
-    .topbar span {
-      width:78px; height:28px; display:block; border-radius:7px;
-      background:#fff9fc; border:2px solid #dcaec4;
-      box-shadow:3px 3px 0 #dcaec4;
-    }
-    .frame {
-      padding:20px; border:3px solid #bd8ca8; border-radius:12px;
-      background:#fff9fc; box-shadow:9px 9px 0 #d3a7bf, 0 18px 45px #8e54751c;
-    }
-    .layout {
-      display:grid; grid-template-columns:260px minmax(0,1fr);
-      gap:18px; min-height:660px;
-    }
-    .sidebar {
-      display:grid; grid-template-rows:190px 104px minmax(220px,1fr);
-      gap:14px; min-width:0;
-    }
-    .main {
-      display:grid; grid-template-rows:230px minmax(230px,1fr) 130px;
-      gap:16px; min-width:0;
-    }
-    .panel {
-      min-width:0; border:2px solid #cda4bb; border-radius:10px;
-      box-shadow:4px 4px 0 #e6c6d7;
-    }
-    .profile {
-      display:grid; place-items:center; background:#f7cfe0;
-      border-color:#c986a7;
-    }
-    .profile::before {
-      content:""; display:block; width:105px; height:105px;
-      border-radius:50%; background:#fff7fb;
-      border:5px solid #fff; outline:3px dashed #c986a7;
-      box-shadow:0 4px 0 #d99db9;
-    }
-    .navbox {
-      padding:14px; display:grid; grid-template-columns:repeat(2,1fr);
-      align-content:center; gap:10px; background:#e9dcfa;
-      border-color:#b7a0d2;
-    }
-    .navbox i {
-      display:block; height:24px; border-radius:7px;
-      background:#fffaff; border:2px solid #b7a0d2;
-      box-shadow:2px 2px 0 #c8b4df;
-    }
-    .sidebox {
-      background:#dcebd5; border-color:#9bb88f;
-      position:relative; overflow:hidden;
-    }
-    .sidebox::before,.sidebox::after {
-      content:""; position:absolute; left:15px; right:15px;
-      height:17px; border-radius:5px; background:#f7fff2;
-      border:1px solid #b4cba9;
-    }
-    .sidebox::before { top:18px }
-    .sidebox::after { top:47px; right:38px }
-    .hero {
-      background:#ffe3ec; border-color:#d99bb6;
-      position:relative; overflow:hidden;
-    }
-    .hero::before {
-      content:""; position:absolute; left:24px; top:26px;
-      width:46%; height:20px; border-radius:5px;
-      background:#fff8fb; border:2px solid #e5b6ca;
-      box-shadow:0 35px 0 -2px #fff8fb, 0 35px 0 0 #e5b6ca,
-                 0 70px 0 -2px #fff8fb, 0 70px 0 0 #e5b6ca;
-    }
-    .hero::after {
-      content:""; position:absolute; right:35px; top:32px;
-      width:105px; height:105px; border-radius:50%;
-      background:#f8bfd5; border:8px solid #fff7fb;
-      box-shadow:0 0 0 3px #d99bb6;
-    }
-    .columns {
-      display:grid; grid-template-columns:1.15fr .85fr;
-      gap:16px; min-height:0;
-    }
-    .content {
-      background:#e7ddfb; border-color:#b8a4d6;
-      position:relative; overflow:hidden;
-    }
-    .content::before {
-      content:""; position:absolute; left:16px; right:16px; top:16px;
-      height:65px; border-radius:7px; background:#faf7ff;
-      border:1px solid #c9b9e1;
-    }
-    .content::after {
-      content:""; position:absolute; left:16px; right:34px; top:96px;
-      height:13px; border-radius:5px; background:#faf7ff;
-      box-shadow:0 24px 0 #faf7ff, 0 48px 0 #faf7ff;
-    }
-    .content.alt { background:#ffedcc; border-color:#d6b77e }
-    .content.alt::before { background:#fff9eb; border-color:#e3c996 }
-    .content.alt::after {
-      background:#fff9eb; box-shadow:0 24px 0 #fff9eb, 0 48px 0 #fff9eb;
-    }
-    .bottom {
-      background:#dcebd5; border-color:#9bb88f;
-      position:relative;
-    }
-    .bottom::before {
-      content:""; position:absolute; left:18px; right:18px; top:18px;
-      height:18px; border-radius:5px; background:#f8fff4;
-      border:1px solid #b4cba9;
-    }
-    .bottom::after {
-      content:""; position:absolute; left:18px; right:38%; top:52px;
-      height:34px; border-radius:6px; background:#f8fff4;
-      border:1px solid #b4cba9;
-    }
-    @media (max-width:720px) {
-      body { padding:15px 10px }
-      .frame { padding:12px; border-width:2px; box-shadow:5px 5px 0 #d3a7bf }
-      .layout { grid-template-columns:1fr; gap:13px; min-height:0 }
-      .sidebar {
-        grid-template-columns:100px minmax(0,1fr);
-        grid-template-rows:100px 82px; gap:10px;
-      }
-      .profile { grid-row:span 2 }
-      .profile::before { width:58px; height:58px; border-width:4px; outline-width:2px }
-      .navbox { padding:10px; gap:7px }
-      .navbox i { height:22px }
-      .sidebox { grid-column:1 / -1; min-height:120px }
-      .main { grid-template-rows:180px minmax(260px,auto) 110px; gap:12px }
-      .hero::after { width:76px; height:76px; right:20px; top:40px; border-width:6px }
-      .hero::before { left:16px; top:23px; width:42%; height:16px; box-shadow:0 29px 0 -2px #fff8fb, 0 29px 0 0 #e5b6ca, 0 58px 0 -2px #fff8fb, 0 58px 0 0 #e5b6ca }
-      .columns { gap:10px; min-height:260px }
-    }
-    @media (max-width:390px) {
-      .columns { grid-template-columns:1fr }
-      .content { min-height:175px }
+    @media (max-width: 600px) {
+      .page { width: calc(100% - 24px); }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="topbar" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="frame">
-      <div class="layout" aria-hidden="true">
-        <aside class="sidebar">
-          <div class="panel profile"></div>
-          <div class="panel navbox"><i></i><i></i><i></i><i></i></div>
-          <div class="panel sidebox"></div>
-        </aside>
-        <main class="main">
-          <div class="panel hero"></div>
-          <div class="columns">
-            <div class="panel content"></div>
-            <div class="panel content alt"></div>
-          </div>
-          <div class="panel bottom"></div>
-        </main>
-      </div>
-    </div>
-  </div>
+  <main class="page"></main>
 </body>
 </html>
