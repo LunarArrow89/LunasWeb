@@ -113,10 +113,10 @@
     }
 
     .disc-collectible {
-      position: fixed;
+      position: absolute;
       z-index: 20;
       top: 50%;
-      left: 50%;
+      left: calc(100% + 18px);
       width: clamp(64px, 12vw, 104px);
       height: auto;
       max-height: 24vh;
@@ -124,7 +124,7 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, -50%);
+      transform: translateY(-50%);
       filter: drop-shadow(0 5px 8px rgba(0,0,0,.25));
     }
 
@@ -137,8 +137,8 @@
     .disc-collectible:hover { scale: 1.08; }
 
     @keyframes disc-fly {
-      from { transform: translate(-50%, -50%) translateX(0) rotate(0); }
-      to { transform: translate(-50%, -50%) translateX(min(36vw, 300px)) rotate(540deg); }
+      from { transform: translateY(-50%) translateX(0) rotate(0); }
+      to { transform: translateY(-50%) translateX(min(28vw, 220px)) rotate(540deg); }
     }
 
     .disc-collectible.is-collected {
@@ -147,7 +147,7 @@
     }
 
     @keyframes disc-pickup {
-      to { transform: translate(-50%, -50%) scale(.15) rotate(720deg); opacity: 0; }
+      to { transform: translateY(-50%) scale(.15) rotate(720deg); opacity: 0; }
     }
 
     .disc-inventory {
@@ -224,10 +224,9 @@
     <div class="title-area">
       <h1 class="site-title" id="siteTitle" data-text="LUNAS WEB" role="button" tabindex="0" aria-label="Launch the disc">LUNAS WEB</h1>
       <span class="splash-text">This is so cool!</span>
+      <img id="discCollectible" class="disc-collectible" src="disc1.png" alt="Collectible disc" role="button" tabindex="0" aria-label="Pick up disc">
     </div>
   </main>
-
-  <img id="discCollectible" class="disc-collectible" src="disc1.png" alt="Collectible disc" role="button" tabindex="0" aria-label="Pick up disc">
   <div id="discInventory" class="disc-inventory" aria-live="polite">
     <img src="disc1.png" alt="">
     <span id="discCount">0 discs</span>
