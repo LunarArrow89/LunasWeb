@@ -114,8 +114,8 @@
     }
 
     @keyframes title-fly {
-      0% { transform: translateX(0); opacity: 1; }
-      100% { transform: translateX(300vw); opacity: 0; }
+      0% { transform: translate3d(0, 0, 0); opacity: 1; }
+      100% { transform: translate3d(250vw, 0, 0); opacity: 0; }
     }
 
     .disc-collectible {
@@ -261,6 +261,7 @@
     (() => {
       const STORAGE_KEY = "lunasWebDiscs";
       const title = document.getElementById("siteTitle");
+      const titleArea = document.querySelector(".title-area");
       const disc = document.getElementById("discCollectible");
       const inventory = document.getElementById("discInventory");
       const count = document.getElementById("discCount");
@@ -282,13 +283,23 @@
       }
 
       function launchDisc() {
-        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected") || title.classList.contains("is-gone")) return;
-        title.classList.remove("is-flying", "is-gone");
+        // Once the title has flown away, clicking its original spot brings it back.
+        if (title.classList.contains("is-gone")) {
+          title.classList.remove("is-flying", "is-gone");
+          return;
+        }
+        if (title.classList.contains("is-flying")) return;
+
+        title.classList.remove("is-gone");
         void title.offsetWidth;
         title.classList.add("is-flying");
-        disc.classList.remove("is-collected", "is-flying");
-        void disc.offsetWidth;
-        disc.classList.add("is-flying");
+
+        // A new launch starts a fresh disc animation, unless this disc is already collected.
+        if (!getDiscs().includes("disc1")) {
+          disc.classList.remove("is-collected", "is-flying");
+          void disc.offsetWidth;
+          disc.classList.add("is-flying");
+        }
       }
 
       title.addEventListener("animationend", event => {
@@ -318,17 +329,23 @@
         } catch (error) {
           console.warn("Could not reset disc inventory:", error);
         }
-        title.classList.remove("is-flying", "is-gone");
+
+        // Reset only the collectible. Do not bring the title back.
         disc.classList.remove("is-flying", "is-collected");
         disc.style.opacity = "";
         disc.style.pointerEvents = "";
+        void disc.offsetWidth;
+        disc.classList.add("is-flying");
         updateInventory();
       }
 
       resetButton.addEventListener("click", resetDisc);
-      title.addEventListener("click", launchDisc);
-      title.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
+      titleArea.addEventListener("click", event => {
+        if (event.target === disc) return;
+        launchDisc();
+      });
+      titleArea.addEventListener("keydown", event => {
+        if (event.target === title && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
           launchDisc();
         }
