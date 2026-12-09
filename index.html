@@ -39,6 +39,26 @@
       flex: 0 0 auto;
     }
 
+    .music-link {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      display: block;
+      width: 42px;
+      height: 42px;
+    }
+
+    .music-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .2s ease;
+    }
+
+    .music-link:hover img { transform: scale(1.1); }
+
     .title-area {
       position: relative;
       width: max-content;
@@ -233,6 +253,9 @@
 </head>
 <body>
   <main class="page" aria-label="Empty page">
+    <a class="music-link" href="music.html" aria-label="Open music page">
+      <img src="music.png" alt="Music">
+    </a>
     <div class="title-area">
       <h1 class="site-title" id="siteTitle" data-text="LUNAS WEB" role="button" tabindex="0" aria-label="Launch the disc">LUNAS WEB</h1>
       <span class="splash-text">This is so cool!</span>
