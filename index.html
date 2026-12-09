@@ -97,10 +97,14 @@
 
     .site-title {
       cursor: pointer;
-      transition: filter .2s ease;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .2s ease;
     }
 
     .site-title:hover { filter: brightness(1.12); }
+
+    .site-title.is-shifted {
+      transform: translateX(clamp(92px, 18vw, 138px));
+    }
 
     .disc-collectible {
       position: absolute;
@@ -267,14 +271,23 @@
       }
 
       function launchDisc() {
-        // The title itself never moves, fades, or disappears.
-        // Clicking it only reveals the disc in the same position.
-        if (getDiscs().includes("disc1")) return;
-        if (disc.classList.contains("is-flying") || disc.classList.contains("is-collected")) return;
+        // Slide the title right just enough to uncover the disc underneath it.
+        // Clicking again slides the title back to its original position.
+        if (title.classList.contains("is-shifted")) {
+          title.classList.remove("is-shifted");
+          if (!disc.classList.contains("is-collected")) {
+            disc.classList.remove("is-flying");
+          }
+          return;
+        }
 
-        disc.classList.remove("is-collected", "is-flying");
-        void disc.offsetWidth;
-        disc.classList.add("is-flying");
+        title.classList.add("is-shifted");
+        if (!getDiscs().includes("disc1") &&
+            !disc.classList.contains("is-collected")) {
+          disc.classList.remove("is-flying");
+          void disc.offsetWidth;
+          disc.classList.add("is-flying");
+        }
       }
 
       function collectDisc() {
@@ -307,12 +320,9 @@
       }
 
       resetButton.addEventListener("click", resetDisc);
-      titleArea.addEventListener("click", event => {
-        if (event.target === disc) return;
-        launchDisc();
-      });
-      titleArea.addEventListener("keydown", event => {
-        if (event.target === title && (event.key === "Enter" || event.key === " ")) {
+      title.addEventListener("click", launchDisc);
+      title.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           launchDisc();
         }
