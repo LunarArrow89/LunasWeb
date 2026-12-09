@@ -52,6 +52,8 @@
       font: 600 clamp(38px, 7vw, 52px)/1.1 "JetBrains Mono", monospace;
       letter-spacing: .08em;
       text-align: center;
+      position: relative;
+      isolation: isolate;
       text-shadow:
         1px 1px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 80%, #000),
         2px 2px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 70%, #000),
@@ -60,12 +62,37 @@
         5px 5px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 40%, #000),
         6px 6px 0 color-mix(in srgb, var(--ink-2, #FF4FD8) 30%, #000),
         7px 7px 12px rgba(0, 0, 0, .5);
-      animation: fx-extrude 3s ease-in-out infinite;
+      animation: none;
     }
 
-    @keyframes fx-extrude {
-      0%, 100% { transform: rotate(-3.5deg) translateY(2px); }
-      50% { transform: rotate(3.5deg) translateY(-4px); }
+    .site-title::before,
+    .site-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      color: #4FF8FF;
+      text-shadow: none;
+      animation: retro-trail 1.8s ease-in-out infinite;
+    }
+
+    .site-title::before {
+      color: #4FF8FF;
+      transform: translate(3px, 3px);
+      opacity: .9;
+    }
+
+    .site-title::after {
+      color: #FF4FD8;
+      transform: translate(6px, 6px);
+      opacity: .7;
+      animation-delay: -.9s;
+    }
+
+    @keyframes retro-trail {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 7px; }
     }
 
     .splash-text {
@@ -120,7 +147,7 @@
 <body>
   <main class="page" aria-label="Empty page">
     <div class="title-area">
-      <h1 class="site-title">LUNAS WEB</h1>
+      <h1 class="site-title" data-text="LUNAS WEB">LUNAS WEB</h1>
       <span class="splash-text">This is so cool!</span>
     </div>
   </main>
